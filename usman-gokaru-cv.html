@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Muhd Usman Gokaru – Virtual CV</title>
+<meta name="claude:search" content="Online CV and portfolio of Muhd Usman Gokaru, a Management Information Technology graduate in Bauchi, Nigeria. Shows a tilting 3D degree certificate, experience timeline, skills and certifications, with a button to download the CV as a PDF. Resume website, personal portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+:root{--bg:#eef2ee;--surface:#fbfcfa;--ink:#14222b;--muted:#4d5f68;--line:#cfd9d3;--accent:#0b6e4f;--accent-ink:#fff;--gold:#c8962e;--paper:#fbf6e6;--paper-ink:#2a2418;
+--display:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;--body:'Figtree','Segoe UI',system-ui,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1a1f;--surface:#14262d;--ink:#e7f0ea;--muted:#9fb4ab;--line:#26404a;--accent:#4fd1a1;--accent-ink:#06261b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1a1f;--surface:#14262d;--ink:#e7f0ea;--muted:#9fb4ab;--line:#26404a;--accent:#4fd1a1;--accent-ink:#06261b;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0;gap:12px;flex-wrap:wrap}
+.logo{font:800 1.1rem var(--display);text-decoration:none}
+nav{display:flex;gap:18px;flex-wrap:wrap}
+nav a{text-decoration:none;color:var(--muted);font-weight:500}
+nav a:hover{color:var(--accent)}
+h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center;padding:36px 0 64px}
+.hero h1{font-size:clamp(2.6rem,7vw,4.6rem);font-weight:800;letter-spacing:-.02em}
+.role{font:600 1.25rem var(--display);color:var(--accent);margin:14px 0 10px}
+.lede{color:var(--muted);max-width:34em;margin:0 0 24px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{font:600 1rem var(--body);padding:13px 22px;border-radius:8px;border:2px solid var(--accent);background:var(--accent);color:var(--accent-ink);cursor:pointer;text-decoration:none;display:inline-block}
+.btn.alt{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.alt:hover{border-color:var(--accent)}
+.note{font-size:.9rem;color:var(--muted);margin:10px 0 0;min-height:1.4em}
+.meta{margin-top:26px;color:var(--muted);font-size:.95rem}
+/* 3D certificate */
+.stage{perspective:1100px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.tilt{transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .15s ease-out;will-change:transform}
+.cert{width:100%;max-width:470px;aspect-ratio:1.414/1;position:relative}
+.flipper{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.cert.flipped .flipper{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:6px;overflow:hidden;box-shadow:0 30px 50px -20px rgba(0,0,0,.45),0 0 0 1px rgba(0,0,0,.08)}
+.front{background:var(--paper);color:var(--paper-ink);padding:5%;display:flex}
+.front .inner{flex:1;border:3px double var(--gold);padding:4% 6%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transform:translateZ(18px);position:relative}
+.front small{font-size:clamp(.6rem,1.6vw,.78rem);letter-spacing:.04em}
+.front .uni{font:700 clamp(.8rem,2.4vw,1.05rem) var(--display)}
+.front .deg{font:800 clamp(1.1rem,3.6vw,1.7rem) var(--display);margin:6px 0 2px}
+.front .who{font:700 clamp(1rem,3.1vw,1.45rem) var(--display);margin:10px 0 2px;padding-bottom:4px;border-bottom:1px solid var(--gold)}
+.seal{position:absolute;right:5%;bottom:6%;width:15%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f0cf7a,var(--gold) 60%,#8f6a17);box-shadow:0 3px 6px rgba(0,0,0,.35);transform:translateZ(30px);display:grid;place-items:center;font:800 .7rem var(--display);color:#5d4308}
+.back{transform:rotateY(180deg);background:#13303a;color:#e7f0ea;padding:8%;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.back h3{font-size:1.2rem;color:#f0cf7a}
+.back p{margin:0;font-size:.92rem}
+.photo{width:100%;height:100%;object-fit:contain;background:#fff;display:none}
+.cert.has-photo .photo{display:block}
+.cert.has-photo .front .inner{display:none}
+.cert .face.front{padding:0}
+.cert:not(.has-photo) .face.front{padding:5%}
+.tools{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.tools button,.tools label{font:500 .9rem var(--body);padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.tools button:hover,.tools label:hover{border-color:var(--accent)}
+.tools input{position:absolute;opacity:0;width:1px;height:1px}
+.tools label:focus-within{outline:3px solid var(--accent)}
+/* sections */
+section{padding:56px 0;border-top:1px solid var(--line)}
+section h2{font-size:clamp(1.7rem,4vw,2.4rem);margin-bottom:26px}
+.about{max-width:42em}
+.tl{list-style:none;margin:0;padding:0 0 0 26px;border-left:2px solid var(--accent);display:grid;gap:34px}
+.tl>li{position:relative}
+.tl>li::before{content:"";position:absolute;left:-34px;top:.55em;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+.tl h3{font-size:1.3rem}
+.tl .where{color:var(--muted);margin:2px 0 10px;font-weight:500}
+.tl ul{margin:0;padding-left:1.2em;max-width:46em}
+.tl li li{margin:4px 0}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.group{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px}
+.group h3{font-size:1.1rem;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.chips li{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:.92rem}
+.certs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:26px;perspective:1000px}
+.mini{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:8px;padding:20px 18px;min-height:130px;box-shadow:0 18px 28px -18px rgba(0,0,0,.4)}
+.mini{transform-style:preserve-3d}
+.mini h3{font-size:1.05rem;transform:translateZ(14px)}
+.mini p{margin:8px 0 0;color:var(--muted);font-size:.92rem;transform:translateZ(8px)}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.contact a,.contact div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;text-decoration:none;display:block;overflow-wrap:anywhere}
+.contact a:hover{border-color:var(--accent)}
+.contact b{display:block;font:700 1rem var(--display);margin-bottom:4px}
+footer{padding:30px 0 40px;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
+#bar{position:fixed;top:env(safe-area-inset-top,0px);left:0;height:3px;width:0;background:var(--accent);z-index:20}
+.theme{font-size:1.1rem;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.theme:hover{border-color:var(--accent)}
+nav a{padding:4px 0;border-bottom:2px solid transparent}
+nav a.on{color:var(--accent);border-bottom-color:var(--accent)}
+.tl summary{cursor:pointer;list-style:none;display:block}
+.tl summary::-webkit-details-marker{display:none}
+.tl summary h3::after{content:"–";margin-left:10px;color:var(--accent)}
+.tl details:not([open]) summary h3::after{content:"+"}
+.chips li{transition:background .2s,color .2s}
+.chips li:hover{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+@media (max-width:820px){.hero{grid-template-columns:1fr;gap:34px}}
+@media (prefers-reduced-motion:reduce){.tilt,.flipper{transition:none}html{scroll-behavior:auto}}
+@media print{body{background:#fff;color:#000}nav,.btns,.note,.tools,.stage{display:none}.hero{grid-template-columns:1fr;padding:10px 0}section{padding:18px 0;break-inside:avoid}.group,.mini,.contact a,.contact div{border-color:#bbb;box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a class="logo" href="#top">Usman Gokaru</a>
+  <nav aria-label="Sections"><a href="#about">About</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#certifications">Certifications</a><a href="#contact">Contact</a></nav>
+  <button class="theme" id="theme" type="button" aria-label="Switch between light and dark theme">◐</button>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div>
+    <h1>Muhd Usman Gokaru</h1>
+    <p class="role">Management Information Technology professional</p>
+    <p class="lede">B.Tech graduate with hands-on experience in technical support, ICT operations and administrative assistance. I set up computers, fix hardware and software problems, and keep records in order.</p>
+    <div class="btns">
+      <button class="btn" id="dl" type="button">Download CV (PDF)</button>
+      <a class="btn alt" href="#contact">Contact me</a>
+    </div>
+    <p class="note" id="dlnote" role="status"></p>
+    <p class="meta">Bauchi, Bauchi State, Nigeria</p>
+  </div>
+
+  <div class="stage">
+    <div class="tilt cert" id="cert">
+      <div class="flipper">
+        <div class="face front">
+          <div class="inner">
+            <small>Abubakar Tafawa Balewa University</small>
+            <span class="uni">Bauchi, Nigeria</span>
+            <small style="margin-top:10px">This certifies that</small>
+            <div class="who">Muhd Usman Gokaru</div>
+            <small>has been awarded the degree of</small>
+            <div class="deg">Bachelor of Technology</div>
+            <span class="uni">Management Information Technology</span>
+            <small style="margin-top:6px">Second Class Honours (Lower Division) · 2017 – 2023</small>
+            <div class="seal" aria-hidden="true">ATBU</div>
+          </div>
+          <img class="photo" id="photo" alt="Scan of my academic certificate">
+        </div>
+        <div class="face back">
+          <h3>Academic record</h3>
+          <p><b>Degree:</b> B.Tech, Management Information Technology</p>
+          <p><b>Institution:</b> Abubakar Tafawa Balewa University</p>
+          <p><b>Period:</b> 2017 – 2023</p>
+          <p><b>Class:</b> Second Class Honours (Lower Division)</p>
+        </div>
+      </div>
+    </div>
+    <div class="tools">
+      <button type="button" id="flip">Flip certificate</button>
+      <button type="button" id="spin">Spin 360°</button>
+      <label>Show my certificate scan<input type="file" id="file" accept="image/*"></label>
+    </div>
+  </div>
+</div>
+
+<section id="about"><h2>About me</h2>
+<p class="about">I’m a technology-driven graduate who learns fast and works well in a team. I want to use my technical and organisational skills to help an organisation run more smoothly. I’m comfortable supporting users, configuring systems and keeping clear documentation.</p></section>
+
+<section id="experience"><h2>Experience</h2><ol class="tl" id="tl"></ol></section>
+
+<section id="skills"><h2>Skills</h2><div class="skills" id="skillsGrid"></div></section>
+
+<section id="certifications"><h2>Certifications</h2><div class="certs" id="certs"></div></section>
+
+<section id="contact"><h2>Contact</h2>
+<div class="contact">
+  <a href="mailto:Muhdusmangokaru@gmail.com"><b>Email</b>Muhdusmangokaru@gmail.com</a>
+  <a href="tel:+2348032057906"><b>Phone</b>08032057906</a>
+  <div><b>Location</b>Federal Low-Cost Housing Estate, Bauchi, Bauchi State, Nigeria</div>
+  <div><b>Referees</b>Available on request</div>
+</div></section>
+</main>
+<footer>© 2026 Muhd Usman Gokaru</footer>
+</div>
+
+<script>
+const D={
+exp:[
+ {t:'NYSC Staff Support',w:'Freedom Radio Kano',d:'2023 – 2024',b:['Assisted with administrative and operational support across departments','Supported communication and information handling to keep workflow smooth','Kept organised documentation and records for easy retrieval','Worked with team members to coordinate daily operations and tasks']},
+ {t:'ICT Intern',w:'Galaxy Backbone',d:'2021',b:['Helped configure computers and install software across organisational systems','Troubleshot hardware and software issues and resolved them efficiently','Carried out basic maintenance of ICT equipment and systems','Supported users with technical issues and kept accurate documentation']}],
+skills:[
+ {g:'Technical',i:['Computer configuration & setup','Software installation & management','Hardware maintenance & repair','Technical support & troubleshooting','Networking fundamentals']},
+ {g:'Office & data',i:['Microsoft Word','Microsoft Excel','Microsoft PowerPoint','Data entry & documentation','Internet & basic ICT tools']},
+ {g:'Working style',i:['Communication','Teamwork','Problem solving','Time management','Fast learner','Detail-oriented']}],
+certs:[
+ ['Computer Appreciation','Pinnacle View ICT · 2014'],
+ ['Management Information System','Saylor Academy · 2020'],
+ ['Networking Fundamentals','Digital Nigeria · October 2020'],
+ ['Cyber Security and Ethical Hacking Introduction','December 2020'],
+ ['Introduction to IoT','Cisco Networking Academy'],
+ ['Soft Skills Course (Self-Paced)','Jobberman · March 2026'],
+ ['Masters in Data Science and AI','Coventry University']]
+};
+document.getElementById('tl').innerHTML=D.exp.map(e=>`<li><details open><summary><h3>${e.t}</h3><p class="where">${e.w} · ${e.d}</p></summary><ul>${e.b.map(x=>`<li>${x}</li>`).join('')}</ul></details></li>`).join('');
+document.getElementById('skillsGrid').innerHTML=D.skills.map(s=>`<div class="group"><h3>${s.g}</h3><ul class="chips">${s.i.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+document.getElementById('certs').innerHTML=D.certs.map(c=>`<div class="tilt mini"><h3>${c[0]}</h3><p>${c[1]}</p></div>`).join('');
+
+// 3D tilt
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('.tilt').forEach(el=>{
+  if(reduce)return;
+  const max=el.id==='cert'?14:10;
+  el.addEventListener('pointermove',e=>{
+    const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    el.style.setProperty('--ry',(x*max*2)+'deg');el.style.setProperty('--rx',(-y*max*2)+'deg');
+  });
+  el.addEventListener('pointerleave',()=>{el.style.setProperty('--rx','0deg');el.style.setProperty('--ry','0deg')});
+});
+const cert=document.getElementById('cert');
+document.getElementById('flip').addEventListener('click',()=>cert.classList.toggle('flipped'));
+document.getElementById('spin').addEventListener('click',()=>{
+  if(reduce)return;
+  const s=cert.classList.contains('flipped')?180:0;
+  cert.querySelector('.flipper').animate([{transform:`rotateY(${s}deg)`},{transform:`rotateY(${s+360}deg)`}],{duration:1300,easing:'cubic-bezier(.4,0,.2,1)'});
+});
+document.getElementById('file').addEventListener('change',e=>{
+  const f=e.target.files&&e.target.files[0];if(!f)return;
+  const img=document.getElementById('photo');
+  img.src=URL.createObjectURL(f);cert.classList.add('has-photo');
+});
+
+// Theme toggle
+const root=document.documentElement;
+try{const s=localStorage.getItem('theme');if(s)root.dataset.theme=s}catch(e){}
+document.getElementById('theme').addEventListener('click',()=>{
+  const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+  const n=dark?'light':'dark';root.dataset.theme=n;
+  try{localStorage.setItem('theme',n)}catch(e){}
+});
+// Scroll progress and active nav link
+const bar=document.createElement('div');bar.id='bar';document.body.appendChild(bar);
+addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-innerHeight;bar.style.width=(h>0?scrollY/h*100:0)+'%'},{passive:true});
+const links=[...document.querySelectorAll('nav a')];
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id))}),{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('section[id]').forEach(s=>io.observe(s));
+
+// PDF
+async function buildPDF(){
+  const {jsPDF}=window.jspdf;const doc=new jsPDF({unit:'pt',format:'a4'});
+  const L=48,W=499;let y=54;
+  const t=(s,size,bold,col)=>{doc.setFont('helvetica',bold?'bold':'normal');doc.setFontSize(size);doc.setTextColor(...(col||[20,34,43]));
+    doc.splitTextToSize(s,W).forEach(l=>{if(y>800){doc.addPage();y=54}doc.text(l,L,y);y+=size*1.4})};
+  const h=s=>{y+=10;t(s,12,true,[11,110,79]);doc.setDrawColor(11,110,79);doc.line(L,y-8,L+W,y-8);y+=2};
+  t('MUHD USMAN GOKARU',22,true);
+  t('Management Information Technology Professional',12,false,[11,110,79]);
+  t('Bauchi, Bauchi State, Nigeria | 08032057906 | Muhdusmangokaru@gmail.com',9.5,false,[77,95,104]);
+  h('PROFESSIONAL SUMMARY');
+  t('Motivated and technology-driven Management Information Technology graduate with practical experience in technical support, ICT operations and administrative assistance. Skilled in computer configuration, hardware troubleshooting, software installation and office technology support. Strong communication, teamwork and problem-solving abilities, able to adapt quickly in fast-paced environments.',10);
+  h('PROFESSIONAL EXPERIENCE');
+  D.exp.forEach(e=>{t(e.t+' - '+e.w+' ('+e.d+')',10.5,true);e.b.forEach(b=>t('- '+b,10));y+=4});
+  h('EDUCATION');
+  t('Bachelor of Technology (B.Tech) - Management Information Technology, 2017 - 2023',10.5,true);
+  t('Abubakar Tafawa Balewa University - Second Class Honours (Lower Division)',10);
+  h('CERTIFICATIONS');
+  D.certs.forEach(c=>t('- '+c[0]+' - '+c[1],10));
+  h('SKILLS');
+  D.skills.forEach(s=>t(s.g+': '+s.i.join(', '),10));
+  h('REFEREES');t('Available on request.',10);
+  return doc.output('blob');
+}
+const btn=document.getElementById('dl'),note=document.getElementById('dlnote');
+btn.addEventListener('click',async()=>{
+  note.textContent='';
+  try{
+    const dl=await claude.use('downloads');
+    if(!dl){note.textContent='Direct download isn’t available here. Open this page’s menu and choose Export → PDF.';return}
+    await dl.save({filename:'Muhd-Usman-Gokaru-CV.pdf',data:await buildPDF()});
+    note.textContent='CV saved.';
+  }catch(err){
+    note.textContent=(err&&err.code==='declined')?'Download cancelled.':'The PDF couldn’t be saved. Open this page’s menu and choose Export → PDF.';
+  }
+});
+</script>
+</body>
+</html>
